@@ -1,47 +1,68 @@
 # MBWA Hybrid Project
 
 > Nama aplikasi final: belum ditentukan  
-> Status: perencanaan / fondasi proyek
+> Target versi proyek: **v3.4.5**  
+> Status: perencanaan integrasi fitur
 
-Proyek ini direncanakan sebagai aplikasi Android dengan pendekatan **hybrid**: satu versi utama menjadi basis pengembangan, sedangkan versi lain berperan sebagai sumber referensi fitur.
+Proyek ini direncanakan sebagai aplikasi Android dengan pendekatan hybrid: satu versi utama menjadi basis, sementara versi donor menjadi referensi untuk satu fitur tambahan yang dipilih.
 
-## Arah pengembangan
+## Rencana versi
 
-- **Main base:** satu versi MBWA yang nantinya ditetapkan sebagai fondasi utama.
-- **Feature donors:** versi MBWA lain yang ditinjau untuk mencari fitur tambahan.
-- **Identitas aplikasi:** nama, ikon, package, dan tampilan proyek baru akan ditentukan terpisah.
-- **Integrasi:** fitur dievaluasi satu per satu berdasarkan kompatibilitas, stabilitas, keamanan, dan hak penggunaan komponennya.
+| Peran | Versi | Penggunaan |
+|---|---|---|
+| Main base | **MBWA v3.4.3** | Fondasi utama proyek |
+| Feature donor | **MBWA v2.8.0f** | Referensi untuk satu fitur blur chat |
+| Target hybrid | **v3.4.5** | Versi proyek setelah integrasi dan pengujian |
+
+Versi target **v3.4.5** mengikuti target yang ditetapkan untuk proyek ini. Dari v3.4.3 ke v3.4.5, angka patch melompat dua langkah; v3.4.4 dilewati.
+
+## Fitur yang direncanakan
+
+### Blur background saat satu pesan di-long press
+
+Perilaku yang diinginkan:
+
+1. Pengguna menekan dan menahan **satu pesan** di dalam chat.
+2. Latar belakang di belakang pesan dibuat blur.
+3. Fokus visual tetap pada pesan yang sedang dipilih.
+4. Saat mode tekan lama berakhir atau pilihan dibatalkan, tampilan kembali normal.
+
+**Cakupan donor dibatasi hanya fitur ini.** Tidak ada rencana mengambil seluruh tampilan, menu, atau kumpulan fitur MBWA v2.8.0f.
 
 ## Prinsip arsitektur
 
-1. Tetapkan satu versi utama sebagai baseline.
-2. Catat fitur dan komponen yang tersedia pada setiap versi donor.
-3. Pilih fitur yang relevan; hindari menggabungkan seluruh paket aplikasi secara mentah.
-4. Pertahankan atribusi dan informasi asal setiap komponen.
-5. Uji perubahan secara terpisah sebelum dianggap siap.
-6. Jangan menghapus atau mengganti fungsi yang sudah berjalan tanpa alasan teknis yang jelas.
+1. Pertahankan MBWA v3.4.3 sebagai baseline utama.
+2. Pelajari perilaku blur chat pada MBWA v2.8.0f sebagai referensi fitur.
+3. Implementasikan hanya perilaku yang disebutkan di atas, sepanjang kode/komponen yang diperlukan memang boleh digunakan.
+4. Jangan menimpa struktur utama atau fitur lain dari main base.
+5. Periksa kompatibilitas, performa, aksesibilitas, dan perilaku pada berbagai ukuran layar.
+6. Lakukan pengujian sebelum menaikkan status fitur menjadi selesai.
 
-## Status
-
-Saat ini repository masih berupa kerangka dokumentasi. Belum ada source project, hasil build, atau fitur hybrid yang dapat dianggap selesai.
+## Status pengembangan
 
 | Bagian | Status |
 |---|---|
-| Identitas / nama aplikasi | Belum ditentukan |
-| Main base | Belum ditetapkan versinya |
-| Daftar feature donors | Belum dibuat |
-| Matriks fitur dan kompatibilitas | Belum dibuat |
-| Source project | Belum tersedia |
+| Main base v3.4.3 | Ditentukan |
+| Donor v2.8.0f | Ditentukan |
+| Batas donor: satu fitur blur chat | Ditentukan |
+| Target versi v3.4.5 | Ditentukan |
+| Pemeriksaan hak penggunaan komponen | Belum dilakukan |
+| Analisis implementasi yang diizinkan | Belum dimulai |
+| Integrasi fitur | Belum dimulai |
 | Build dan pengujian | Belum dimulai |
+
+Belum ada klaim bahwa fitur sudah berhasil dipindahkan atau bahwa build hybrid sudah tersedia.
 
 ## Sumber, atribusi, dan lisensi
 
-MBWA, WhatsApp, serta komponen pihak ketiga tetap memiliki pemilik dan ketentuan masing-masing. Nama baru atau perubahan tampilan tidak menghapus hak cipta sumber.
+MBWA, WhatsApp, serta komponen pihak ketiga tetap memiliki pemilik dan ketentuan masing-masing. Nama baru, perubahan versi, atau perubahan tampilan tidak menghapus hak cipta sumber.
 
-Sebelum menyalin, mengubah, atau mendistribusikan kode, aset, maupun komponen dari APK, pastikan izin dan ketentuan lisensinya memang memperbolehkan tindakan tersebut. Repository ini belum memberikan lisensi kepada siapa pun untuk komponen pihak ketiga. Tidak adanya file LICENSE bukan bukti bahwa komponen tersebut bebas digunakan.
+Sebelum menyalin, mengubah, atau mendistribusikan kode, aset, maupun komponen dari APK, pastikan izin dan ketentuan lisensinya memang memperbolehkan tindakan tersebut. Jangan menganggap dekompilasi APK sebagai izin untuk memakai atau mendistribusikan kode hasilnya. Bila izin untuk memakai kode donor tidak tersedia, gunakan perilaku visualnya sebagai referensi dan implementasikan ulang secara independen pada kode yang memang boleh dimodifikasi.
+
+Repository ini belum memberikan lisensi kepada siapa pun untuk komponen pihak ketiga. Tidak adanya file LICENSE bukan bukti bahwa komponen tersebut bebas digunakan.
 
 WhatsApp adalah layanan milik pihak ketiga; proyek ini bukan proyek resmi atau afiliasi WhatsApp.
 
 ## Catatan kontribusi
 
-Dokumentasikan setiap perubahan dengan jelas: sumber versi, komponen yang terlibat, alasan pemilihan, status izin, dan hasil pengujian.
+Setiap perubahan perlu mencatat sumber versi, bagian yang berubah, alasan teknis, status izin, serta hasil pengujian. Pertahankan fitur main base yang tidak terkait dengan perubahan ini.
