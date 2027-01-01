@@ -42,12 +42,12 @@ Jangan gunakan prototipe ini untuk mengirim atau menyimpan informasi pribadi. Ja
 |---|---|
 | Bahasa | Kotlin (Android built-in Kotlin pada AGP 9) |
 | UI | Jetpack Compose + Material 3 |
-| Android Gradle Plugin | 9.0.1 |
-| Gradle | 9.1.0 |
+| Android Gradle Plugin | 9.4.0 |
+| Gradle | 9.6.0 |
 | Compose BOM | 2026.09.00 |
 | Activity Compose | 1.13.0 |
 | JDK | 17 |
-| Compile SDK | 36 |
+| Compile SDK | 37 |
 | Minimum SDK | 24 |
 | Target SDK | 35 |
 
@@ -55,7 +55,7 @@ Jangan gunakan prototipe ini untuk mengirim atau menyimpan informasi pribadi. Ja
 
 Build otomatis tersedia melalui GitHub Actions: tab **Actions** → workflow **Android CI**. Jika workflow sukses, APK debug akan diunggah sebagai artifact bernama `hybrid-chat-debug`.
 
-Build lokal memerlukan JDK 17, Android SDK Platform 36, Build Tools 36.0.0, dan Gradle 9.1.0:
+Build lokal memerlukan JDK 17, Android SDK Platform 37, Build Tools 36.0.0, dan Gradle 9.6.0:
 
 ```bash
 gradle --no-daemon :app:assembleDebug
