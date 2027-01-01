@@ -48,8 +48,8 @@ Perilaku yang diinginkan:
 | Target versi v3.4.4 | Ditentukan |
 | Pemeriksaan hak penggunaan komponen | Belum dilakukan |
 | Analisis implementasi yang diizinkan | Belum dimulai |
-| Integrasi fitur | Belum dimulai |
-| Build dan pengujian | Belum dimulai |
+| Prototipe Kotlin blur mandiri | Ditambahkan; belum terintegrasi |
+| Integrasi ke aplikasi MBWA | Belum dilakukan |\n| Build dan pengujian | Belum dimulai |
 
 Belum ada klaim bahwa fitur sudah berhasil dipindahkan atau bahwa build hybrid sudah tersedia.
 
@@ -66,3 +66,13 @@ WhatsApp adalah layanan milik pihak ketiga; proyek ini bukan proyek resmi atau a
 ## Catatan kontribusi
 
 Setiap perubahan perlu mencatat sumber versi, bagian yang berubah, alasan teknis, status izin, serta hasil pengujian. Pertahankan fitur main base yang tidak terkait dengan perubahan ini.
+
+
+## Prototipe kode blur mandiri
+
+Implementasi Kotlin original untuk efek background blur saat satu pesan di-long press tersedia di
+[feature/message-blur](feature/message-blur/README.md). Kode ini merupakan helper UI generik,
+bukan hasil ekstraksi dari APK donor dan belum dipasang ke MBWA v3.4.3.
+
+Integrasi memerlukan pemeriksaan layout chat dan alur pemilihan pesan pada project aplikasi yang
+memang boleh dimodifikasi. Belum ada APK v3.4.4 yang dibangun atau diuji.
