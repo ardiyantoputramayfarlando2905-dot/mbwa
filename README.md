@@ -1,78 +1,94 @@
-# MBWA Hybrid Project
+# Hybrid Chat
 
-> Nama aplikasi final: belum ditentukan  
-> Target versi proyek: **v3.4.4**  
-> Status: perencanaan integrasi fitur
+Aplikasi pesan Android mandiri yang sedang dikembangkan dari awal dengan Kotlin dan Jetpack Compose.
 
-Proyek ini direncanakan sebagai aplikasi Android dengan pendekatan hybrid: satu versi utama menjadi basis, sementara versi donor menjadi referensi untuk satu fitur tambahan yang dipilih.
+> Nama aplikasi masih sementara: **Hybrid Chat**  
+> Target identitas versi proyek: **3.4.4-dev**  
+> Status: **prototipe UI Android; belum menjadi layanan pesan online**
 
-## Rencana versi
+## Tujuan proyek
 
-| Peran | Versi | Penggunaan |
-|---|---|---|
-| Main base | **MBWA v3.4.3** | Fondasi utama proyek |
-| Feature donor | **MBWA v2.8.0f** | Referensi untuk satu fitur blur chat |
-| Target hybrid | **v3.4.4** | Versi proyek setelah integrasi dan pengujian |
+Membangun aplikasi chat orisinal dengan struktur, tampilan, dan implementasi sendiri. Referensi MBWA v3.4.3 dan MBWA v2.8.0f hanya menjadi konteks riset fitur/perilaku; repository ini tidak menyalin kode proprietary dari APK tersebut maupun kode internal WhatsApp.
 
-Versi target **v3.4.4** mengikuti target yang ditetapkan untuk proyek ini. Target versi hybrid adalah v3.4.4, satu kenaikan patch dari main base v3.4.3.
+Aplikasi ini bukan produk resmi, bukan afiliasi WhatsApp, dan tidak menggunakan nama atau layanan WhatsApp sebagai identitas aplikasinya.
 
-## Fitur yang direncanakan
+## Fitur yang sudah ada di prototipe
 
-### Blur background saat satu pesan di-long press
+- Beranda daftar percakapan dengan pencarian lokal.
+- Daftar kontak contoh dan pintasan untuk membuka percakapan.
+- Layar percakapan dengan gelembung pesan masuk/keluar.
+- Input dan pengiriman pesan lokal selama aplikasi berjalan.
+- Indikator waktu serta status terkirim/terbaca untuk data demo.
+- Pengaturan lokal sederhana.
+- Efek blur pada latar chat ketika satu pesan di-long press; pesan terpilih ditampilkan kembali dengan fokus yang jelas.
 
-Perilaku yang diinginkan:
+Semua data percakapan saat ini adalah data contoh dan state sementara di memori aplikasi. Pesan yang diketik bukan dikirim ke pengguna lain dan belum disimpan permanen.
 
-1. Pengguna menekan dan menahan **satu pesan** di dalam chat.
-2. Latar belakang di belakang pesan dibuat blur.
-3. Fokus visual tetap pada pesan yang sedang dipilih.
-4. Saat mode tekan lama berakhir atau pilihan dibatalkan, tampilan kembali normal.
+## Yang belum tersedia
 
-**Cakupan donor dibatasi hanya fitur ini.** Tidak ada rencana mengambil seluruh tampilan, menu, atau kumpulan fitur MBWA v2.8.0f.
+- Registrasi, login, dan verifikasi akun.
+- Backend, server, sinkronisasi, serta pengiriman pesan antarperangkat.
+- Penyimpanan pesan permanen dan pencadangan.
+- Enkripsi end-to-end dan manajemen kunci.
+- Pengiriman foto, video, dokumen, lokasi, dan pesan suara.
+- Notifikasi push, panggilan suara/video, grup, serta status.
+- Pengujian pada perangkat fisik dan rilis APK.
 
-## Prinsip arsitektur
+Jangan gunakan prototipe ini untuk mengirim atau menyimpan informasi pribadi. Jangan menganggap efek blur sebagai fitur penyamaran atau perlindungan data.
 
-1. Pertahankan MBWA v3.4.3 sebagai baseline utama.
-2. Pelajari perilaku blur chat pada MBWA v2.8.0f sebagai referensi fitur.
-3. Implementasikan hanya perilaku yang disebutkan di atas, sepanjang kode/komponen yang diperlukan memang boleh digunakan.
-4. Jangan menimpa struktur utama atau fitur lain dari main base.
-5. Periksa kompatibilitas, performa, aksesibilitas, dan perilaku pada berbagai ukuran layar.
-6. Lakukan pengujian sebelum menaikkan status fitur menjadi selesai.
+## Teknologi
 
-## Status pengembangan
-
-| Bagian | Status |
+| Komponen | Versi / konfigurasi |
 |---|---|
-| Main base v3.4.3 | Ditentukan |
-| Donor v2.8.0f | Ditentukan |
-| Batas donor: satu fitur blur chat | Ditentukan |
-| Target versi v3.4.4 | Ditentukan |
-| Pemeriksaan hak penggunaan komponen | Belum dilakukan |
-| Analisis implementasi yang diizinkan | Belum dimulai |
-| Prototipe Kotlin blur mandiri | Ditambahkan; belum terintegrasi |
-| Integrasi ke aplikasi MBWA | Belum dilakukan |\n| Build dan pengujian | Belum dimulai |
+| Bahasa | Kotlin (Android built-in Kotlin pada AGP 9) |
+| UI | Jetpack Compose + Material 3 |
+| Android Gradle Plugin | 9.0.1 |
+| Gradle | 9.1.0 |
+| Compose BOM | 2026.09.00 |
+| Activity Compose | 1.13.0 |
+| JDK | 17 |
+| Compile SDK | 36 |
+| Minimum SDK | 24 |
+| Target SDK | 35 |
 
-Belum ada klaim bahwa fitur sudah berhasil dipindahkan atau bahwa build hybrid sudah tersedia.
+## Build
 
-## Sumber, atribusi, dan lisensi
+Build otomatis tersedia melalui GitHub Actions: tab **Actions** → workflow **Android CI**. Jika workflow sukses, APK debug akan diunggah sebagai artifact bernama `hybrid-chat-debug`.
 
-MBWA, WhatsApp, serta komponen pihak ketiga tetap memiliki pemilik dan ketentuan masing-masing. Nama baru, perubahan versi, atau perubahan tampilan tidak menghapus hak cipta sumber.
+Build lokal memerlukan JDK 17, Android SDK Platform 36, Build Tools 36.0.0, dan Gradle 9.1.0:
 
-Sebelum menyalin, mengubah, atau mendistribusikan kode, aset, maupun komponen dari APK, pastikan izin dan ketentuan lisensinya memang memperbolehkan tindakan tersebut. Jangan menganggap dekompilasi APK sebagai izin untuk memakai atau mendistribusikan kode hasilnya. Bila izin untuk memakai kode donor tidak tersedia, gunakan perilaku visualnya sebagai referensi dan implementasikan ulang secara independen pada kode yang memang boleh dimodifikasi.
+```bash
+gradle --no-daemon :app:assembleDebug
+```
 
-Repository ini belum memberikan lisensi kepada siapa pun untuk komponen pihak ketiga. Tidak adanya file LICENSE bukan bukti bahwa komponen tersebut bebas digunakan.
+Output debug, jika build sukses:
 
-WhatsApp adalah layanan milik pihak ketiga; proyek ini bukan proyek resmi atau afiliasi WhatsApp.
+`app/build/outputs/apk/debug/app-debug.apk`
 
-## Catatan kontribusi
+## Struktur repository
 
-Setiap perubahan perlu mencatat sumber versi, bagian yang berubah, alasan teknis, status izin, serta hasil pengujian. Pertahankan fitur main base yang tidak terkait dengan perubahan ini.
+```text
+.
+├── app/
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/dev/hybrid/chat/MainActivity.kt
+│       └── res/values/strings.xml
+├── feature/message-blur/
+│   ├── README.md
+│   └── src/main/java/dev/hybrid/chat/blur/
+├── docs/
+│   └── ARCHITECTURE.md
+├── .github/workflows/android.yml
+├── build.gradle.kts
+├── settings.gradle.kts
+└── gradle.properties
+```
 
+## Sumber dan lisensi
 
-## Prototipe kode blur mandiri
+Kode aplikasi orisinal di repository ini ditulis untuk proyek Hybrid Chat. Lisensi proyek belum ditetapkan. Komponen pihak ketiga tetap tunduk pada lisensinya masing-masing.
 
-Implementasi Kotlin original untuk efek background blur saat satu pesan di-long press tersedia di
-[feature/message-blur](feature/message-blur/README.md). Kode ini merupakan helper UI generik,
-bukan hasil ekstraksi dari APK donor dan belum dipasang ke MBWA v3.4.3.
+MBWA dan WhatsApp merupakan produk/merek pihak lain. APK yang diunggah pada Releases adalah file referensi yang terpisah, bukan source project dan bukan bukti bahwa kode di dalamnya boleh disalin, dimodifikasi, atau didistribusikan. Tidak ada kode proprietary MBWA/WhatsApp yang dinyatakan sebagai bagian dari implementasi orisinal ini.
 
-Integrasi memerlukan pemeriksaan layout chat dan alur pemilihan pesan pada project aplikasi yang
-memang boleh dimodifikasi. Belum ada APK v3.4.4 yang dibangun atau diuji.
+Lihat [dokumentasi arsitektur dan roadmap](docs/ARCHITECTURE.md) untuk status pekerjaan berikutnya.
