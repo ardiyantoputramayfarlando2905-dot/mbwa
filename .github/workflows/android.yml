@@ -1,5 +1,9 @@
 name: Android CI
 
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -27,12 +31,12 @@ jobs:
           SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
           test -n "$SDK_MANAGER"
           yes | "$SDK_MANAGER" --licenses || true
-          "$SDK_MANAGER" --install "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+          "$SDK_MANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.6.0"
+          gradle-version: "9.1.0"
 
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
