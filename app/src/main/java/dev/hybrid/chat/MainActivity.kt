@@ -67,7 +67,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -76,6 +75,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import kotlin.math.roundToInt
 
@@ -661,6 +661,7 @@ private fun ChatRoomScreen(
     var draft by remember(thread.id) { mutableStateOf("") }
     var selectedMessage by remember(thread.id) { mutableStateOf<ChatMessage?>(null) }
     var selectedBounds by remember(thread.id) { mutableStateOf<Rect?>(null) }
+    var rootCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val density = LocalDensity.current
     val listState = rememberLazyListState()
 
@@ -668,6 +669,7 @@ private fun ChatRoomScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Canvas)
+            .onGloballyPositioned { rootCoordinates = it }
     ) {
         Column(
             modifier = Modifier
@@ -722,7 +724,16 @@ private fun ChatRoomScreen(
                         onLongPress = { selectedMessage = message },
                         onPositioned = { coordinates ->
                             if (selectedMessage?.id == message.id) {
-                                selectedBounds = coordinates.boundsInRoot()
+                                val root = rootCoordinates
+                                if (root != null) {
+                                    val position = root.localPositionOf(coordinates, Offset.Zero)
+                                    selectedBounds = Rect(
+                                        position.x,
+                                        position.y,
+                                        position.x + coordinates.size.width,
+                                        position.y + coordinates.size.height
+                                    )
+                                }
                             }
                         }
                     )
