@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "dev.hybrid.chat"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "dev.hybrid.chat"
