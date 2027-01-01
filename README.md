@@ -1,7 +1,7 @@
 # MBWA Hybrid Project
 
 > Nama aplikasi final: belum ditentukan  
-> Target versi proyek: **v3.4.5**  
+> Target versi proyek: **v3.4.4**  
 > Status: perencanaan integrasi fitur
 
 Proyek ini direncanakan sebagai aplikasi Android dengan pendekatan hybrid: satu versi utama menjadi basis, sementara versi donor menjadi referensi untuk satu fitur tambahan yang dipilih.
@@ -12,9 +12,9 @@ Proyek ini direncanakan sebagai aplikasi Android dengan pendekatan hybrid: satu 
 |---|---|---|
 | Main base | **MBWA v3.4.3** | Fondasi utama proyek |
 | Feature donor | **MBWA v2.8.0f** | Referensi untuk satu fitur blur chat |
-| Target hybrid | **v3.4.5** | Versi proyek setelah integrasi dan pengujian |
+| Target hybrid | **v3.4.4** | Versi proyek setelah integrasi dan pengujian |
 
-Versi target **v3.4.5** mengikuti target yang ditetapkan untuk proyek ini. Dari v3.4.3 ke v3.4.5, angka patch melompat dua langkah; v3.4.4 dilewati.
+Versi target **v3.4.4** mengikuti target yang ditetapkan untuk proyek ini. Target versi hybrid adalah v3.4.4, satu kenaikan patch dari main base v3.4.3.
 
 ## Fitur yang direncanakan
 
@@ -45,7 +45,7 @@ Perilaku yang diinginkan:
 | Main base v3.4.3 | Ditentukan |
 | Donor v2.8.0f | Ditentukan |
 | Batas donor: satu fitur blur chat | Ditentukan |
-| Target versi v3.4.5 | Ditentukan |
+| Target versi v3.4.4 | Ditentukan |
 | Pemeriksaan hak penggunaan komponen | Belum dilakukan |
 | Analisis implementasi yang diizinkan | Belum dimulai |
 | Integrasi fitur | Belum dimulai |
